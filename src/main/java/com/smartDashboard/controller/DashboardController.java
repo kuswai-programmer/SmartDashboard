@@ -21,13 +21,13 @@ public class DashboardController {
     private Label statusLabel;
 
     private Map<String, MedicineCard> medicineCards;
-    private MedicineRepository medicineRepository =  new MedicineRepository();
+    private final MedicineRepository medicineRepository =  new MedicineRepository();
 
     @FXML
     public void initialize() {
         medicineCards = new HashMap<>();
 
-        String[] medicines = {"mseto", "paracetamol", "ibuprofen", "aspirin", "amoxicillin"};
+        String[] medicines = {"Mseto", "Paracetamol", "Ibuprofen", "Aspirin", "Amoxicillin"};
         String[] icons = {"💊", "💊", "💊", "💊", "💊"};
 
         for (int i = 0; i < medicines.length; i++) {
@@ -36,7 +36,7 @@ public class DashboardController {
             medicineContainer.getChildren().add(card);
         }
 
-        statusLabel.setText("Connecting...");
+        statusLabel.setText("BY GROUP 9, DEVELOPERS TEAM");
 
        medicineRepository.listenToFirebase(this::updateUI);
 
