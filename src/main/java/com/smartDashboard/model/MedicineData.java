@@ -2,14 +2,10 @@ package com.smartDashboard.model;
 
 public class MedicineData {
 
-        private final double weight;
-        private final int amount;
+        private double weight;
+        private int amount;
 
-        MedicineData(double weight, int amount) {
-            this.weight = weight;
-            this.amount = amount;
-        }
-
+        MedicineData(){}
 
         public double getWeight() {
             return weight;

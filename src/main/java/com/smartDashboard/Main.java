@@ -13,13 +13,22 @@ import java.io.IOException;
 public class Main extends Application {
 
 
-    public static void main(String[] args) {
+   public static void main(String[] args) {
+        System.out.println("the app is starting");
+
+        try{
         FirebaseConfig.configure();
+            System.out.println("firebase config configured");
+
+
+        }
+        catch(Exception e){ System.out.println("firebase config exception");
+            e.printStackTrace();}
         launch(args);
     }
 
     @Override
-    public void start(Stage primaryStage)  {
+    public void start(Stage primaryStage) throws Exception  {
 
         try{
 
@@ -30,6 +39,6 @@ public class Main extends Application {
             primaryStage.show();
 
         }
-        catch (IOException e){ e.printStackTrace();}
+        catch (IOException e){ e.getMessage();}
     }
 }

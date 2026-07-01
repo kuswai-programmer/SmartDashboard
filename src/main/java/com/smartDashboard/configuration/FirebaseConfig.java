@@ -13,7 +13,7 @@ public class FirebaseConfig {
         try{
 
             ClassLoader classLoader = FirebaseConfig.class.getClassLoader();
-            InputStream serviceAccount = classLoader.getResourceAsStream("smart-medicine-store-firebase-adminsdk-fbsvc-3fb2214f33.json");
+            InputStream serviceAccount = classLoader.getResourceAsStream("smart-medicine-store-firebase-adminsdk-fbsvc-506926c6d0.JSON");
 
             FirebaseOptions options = new FirebaseOptions.Builder()
                     .setCredentials(GoogleCredentials.fromStream(serviceAccount))

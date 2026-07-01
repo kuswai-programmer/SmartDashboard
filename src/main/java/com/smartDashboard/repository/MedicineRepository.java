@@ -1,5 +1,4 @@
 package com.smartDashboard.repository;
-
 import com.google.firebase.database.*;
 import com.smartDashboard.model.MedicineData;
 
@@ -10,7 +9,7 @@ import java.util.function.Consumer;
 public class MedicineRepository {
 
 
-      private DatabaseReference reference = FirebaseDatabase.getInstance().getReference("Medicines");
+      private final DatabaseReference reference = FirebaseDatabase.getInstance().getReference("medicine");
 
      public void listenToFirebase(Consumer<Map<String, MedicineData>> callback) {
 
@@ -28,7 +27,8 @@ public class MedicineRepository {
 
             @Override
             public void onCancelled(DatabaseError databaseError) {
-                System.err.println("Failed to load data: " + databaseError.getMessage());
+                System.err.println("The read failed: " + databaseError.toException());
+                //System.err.println("Failed to load data: " + databaseError.getMessage());
 
             }
         });
