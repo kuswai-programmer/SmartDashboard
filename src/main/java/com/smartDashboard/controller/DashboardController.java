@@ -6,52 +6,70 @@ import com.smartDashboard.model.MedicineData;
 import com.smartDashboard.repository.MedicineRepository;
 import javafx.application.Platform;
 import javafx.fxml.FXML;
-import javafx.scene.control.Label;
-import javafx.scene.layout.HBox;
+import javafx.scene.control.*;
+import javafx.scene.layout.AnchorPane;
+import javafx.scene.layout.FlowPane;
 
 import java.util.HashMap;
 import java.util.Map;
 
 public class DashboardController {
 
+    public AnchorPane root;
     @FXML
-    private HBox medicineContainer;
+    private FlowPane medicineContainer;
 
     @FXML
     private Label statusLabel;
 
-    private Map<String, MedicineCard> medicineCards;
+
+
+    private final Map<String, MedicineCard> medicineCards =  new HashMap<>();
     private final MedicineRepository medicineRepository =  new MedicineRepository();
 
     @FXML
     public void initialize() {
-        medicineCards = new HashMap<>();
 
-        String[] medicines = {"Mseto", "Paracetamol", "Ibuprofen", "Aspirin", "Amoxicillin"};
-        String[] icons = {"💊", "💊", "💊", "💊", "💊"};
-
-        for (int i = 0; i < medicines.length; i++) {
-            MedicineCard card = new MedicineCard(medicines[i], icons[i]);
-            medicineCards.put(medicines[i], card);
-            medicineContainer.getChildren().add(card);
-        }
-
-        statusLabel.setText("BY GROUP 9, DEVELOPERS TEAM");
+        statusLabel.setText("");
 
        medicineRepository.listenToFirebase(this::updateUI);
 
     }
 
+    @FXML
+    private ProgressIndicator loadingIndicator;
+
+    @FXML
+    private Button addButton;
+
+
+
+
+
+    @FXML
+    private void handleAddNewMedicine() {
+
+        DialogController dialogController = new DialogController();
+        dialogController.showDialogue(loadingIndicator);
+
+    }
+
     public void updateUI(Map<String, MedicineData> data) {
+        //System.out.println("Updtae Ui called");
         Platform.runLater(() -> {
             for (Map.Entry<String, MedicineData> entry : data.entrySet()) {
                 String name = entry.getKey();
                 MedicineData medicineData = entry.getValue();
-                MedicineCard card = medicineCards.get(name);
-                if (card != null) {
-                    card.updateData(medicineData);
+                if(!medicineCards.containsKey(name)) {
+
+                    MedicineCard newCard = new MedicineCard(name,"/images.jpeg");
+                    medicineCards.put(name,newCard);
+                    medicineContainer.getChildren().add(newCard);
                 }
-            }
+
+                medicineCards.get(name).updateData(medicineData);
+
+                }
         });
     }
 

@@ -46,3 +46,42 @@
     -fx-text-fill: white;
     -fx-effect: dropshadow(one-pass-box, black, 3, 0, 0, 0);
 }
+.last-updated {
+
+    -fx-font-size: 11px;
+    -fx-font-style: italic;
+    -fx-text-fill: #666666;
+    -fx-padding: 5 0 0 0;
+
+}
+.add-button{
+    -fx-background-color: #6c5ce7;
+    -fx-text-fill: white;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-background-radius: 8px;
+    -fx-padding: 8px 20px;
+    -fx-cursor: hand;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.2),5,0,0,2);
+
+}
+.add-button:hover{
+    -fx-background-color: #a29bfe;
+    -fx-scale-x: 1.05;
+    -fx-scale-y: 1.05;
+
+}
+.add-button:focus{
+    -fx-border-color: transparent;
+    -fx-border-width: 0;
+
+}
+
+
+
+
+
+
+
+
+

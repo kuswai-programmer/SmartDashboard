@@ -15,6 +15,7 @@ public class FirebaseConfig {
             ClassLoader classLoader = FirebaseConfig.class.getClassLoader();
             InputStream serviceAccount = classLoader.getResourceAsStream("smart-medicine-store-firebase-adminsdk-fbsvc-506926c6d0.JSON");
 
+            assert serviceAccount != null;
             FirebaseOptions options = new FirebaseOptions.Builder()
                     .setCredentials(GoogleCredentials.fromStream(serviceAccount))
                     .setDatabaseUrl("https://smart-medicine-store-default-rtdb.firebaseio.com")

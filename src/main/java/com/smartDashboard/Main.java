@@ -22,7 +22,7 @@ public class Main extends Application {
 
 
         }
-        catch(Exception e){ System.out.println("firebase config exception");
+        catch(Exception e){ System.out.println("firebase config failed");
             e.printStackTrace();}
         launch(args);
     }
