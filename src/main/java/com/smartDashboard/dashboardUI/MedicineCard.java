@@ -70,5 +70,7 @@ public class MedicineCard extends VBox {
         amountLabel.setText(String.valueOf(data.getAmount()));
 
         if(data.getLastUpdated() != null){ lastUpdatedLabel.setText("Last Updated:" + data.getLastUpdated());};
+
     }
+
 }
